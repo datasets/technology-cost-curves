@@ -1,7 +1,7 @@
 {
   "name": "technology-cost-curves",
   "title": "Historical technology cost and performance curves",
-  "description": "1,256 historical observations for 66 technologies from the author data for Farmer and Lafond (2016), spanning 1929–2013. Original heterogeneous units, per-series indexes and coverage summaries; not current prices or forecasts.",
+  "description": "Historical cost and performance series for 66 technologies, from the data behind Farmer and Lafond (2016), 1929–2013. Solar panels fell about 96% in price per watt between 1980 and 2013.",
   "status": "structured",
   "licenses": [
     {
