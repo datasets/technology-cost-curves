@@ -1,6 +1,6 @@
 {
   "name": "technology-cost-curves",
-  "title": "Historical technology cost and performance curves",
+  "title": "Technology cost curves",
   "description": "Historical cost and performance series for 66 technologies, from the data behind Farmer and Lafond (2016), 1929–2013. Solar panels fell about 96% in price per watt between 1980 and 2013.",
   "status": "structured",
   "licenses": [
@@ -144,7 +144,7 @@
   "views": [
     {
       "name": "solar-price",
-      "title": "Solar photovoltaics: author-reported price, 1980–2013",
+      "title": "Solar panel prices fell 96% between 1980 and 2013",
       "description": "The archived photovoltaic series falls from about $23 to $0.82 per peak watt in 2013 dollars. Historical research data; not a current market price.",
       "resourceName": "observations",
       "specType": "plot",
@@ -182,7 +182,7 @@
     },
     {
       "name": "selected-indexed-series",
-      "title": "Selected technologies relative to their own first observation",
+      "title": "How fast four technologies got cheaper",
       "description": "Logarithmic scale; first observation = 100. Baselines differ: transistor 1968, photovoltaics 1980, hard disk drive 1988, DNA sequencing 2001. Ends also differ. This is not a common-period ranking. Lines connect observed points; no values are filled between them.",
       "resourceName": "observations",
       "specType": "plot",
