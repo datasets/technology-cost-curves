@@ -1,0 +1,326 @@
+{
+  "name": "technology-cost-curves",
+  "title": "Historical technology cost and performance curves",
+  "description": "1,256 historical observations for 66 technologies from the author data for Farmer and Lafond (2016), spanning 1929–2013. Original heterogeneous units, per-series indexes and coverage summaries; not current prices or forecasts.",
+  "status": "structured",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "CC BY 4.0 for this structured compilation; upstream CSV has no separate licence statement (see README)",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "François Lafond research page: author data for How predictable is technological progress?",
+      "path": "https://francoislafond.info/research/"
+    },
+    {
+      "title": "HPITPdata.csv author research data",
+      "path": "https://www.dropbox.com/s/4v0jvrdgm4dz4lp/HPITPdata.csv?dl=1"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-10"
+  },
+  "resources": [
+    {
+      "name": "observations",
+      "path": "data/observations.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Observation year; coverage differs by technology."
+          },
+          {
+            "name": "technology",
+            "type": "string",
+            "description": "Original author technology name; 66 distinct series."
+          },
+          {
+            "name": "source_unit",
+            "type": "string",
+            "description": "Unit label exactly as supplied by the author. Currency/base year and physical basis vary; labels may be incomplete or questionable. No correction or currency conversion applied."
+          },
+          {
+            "name": "source_group_code",
+            "type": "integer",
+            "description": "Original author group code, 1–6. Retained as a code without assigning an inferred group label."
+          },
+          {
+            "name": "source_value",
+            "type": "number",
+            "description": "Original positive observed value, retaining source decimal/scientific-notation strings in the CSV. These are heterogeneous cost, price or input-per-output measures, not a common dollar measure."
+          },
+          {
+            "name": "index_first_year_100",
+            "type": "number",
+            "description": "100 × source_value / first observed source_value for this technology. Baseline years differ; a value of 1 means 1% of its own first observation."
+          }
+        ],
+        "primaryKey": [
+          "technology",
+          "year"
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "technologies",
+      "path": "data/technologies.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "technology",
+            "type": "string",
+            "description": "Original author technology name; 66 distinct series."
+          },
+          {
+            "name": "source_unit",
+            "type": "string",
+            "description": "Unit label exactly as supplied by the author. Currency/base year and physical basis vary; labels may be incomplete or questionable. No correction or currency conversion applied."
+          },
+          {
+            "name": "source_group_code",
+            "type": "integer",
+            "description": "Original author group code, 1–6. Retained as a code without assigning an inferred group label."
+          },
+          {
+            "name": "first_year",
+            "type": "year",
+            "description": "First nonblank observation year."
+          },
+          {
+            "name": "last_year",
+            "type": "year",
+            "description": "Last nonblank observation year."
+          },
+          {
+            "name": "observation_count",
+            "type": "integer",
+            "description": "Count of nonblank observations; gaps are not interpolated."
+          },
+          {
+            "name": "first_value",
+            "type": "number",
+            "description": "First source value, unchanged."
+          },
+          {
+            "name": "last_value",
+            "type": "number",
+            "description": "Last source value, unchanged."
+          },
+          {
+            "name": "last_to_first_ratio",
+            "type": "number",
+            "description": "Last observed value divided by first observed value; periods differ between technologies."
+          },
+          {
+            "name": "change_percent",
+            "type": "number",
+            "description": "100 × (last_to_first_ratio − 1). Negative values indicate a fall over that series’ own observed span."
+          }
+        ],
+        "primaryKey": [
+          "technology"
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "solar-price",
+      "title": "Solar photovoltaics: author-reported price, 1980–2013",
+      "description": "The archived photovoltaic series falls from about $23 to $0.82 per peak watt in 2013 dollars. Historical research data; not a current market price.",
+      "resourceName": "observations",
+      "specType": "plot",
+      "spec": {
+        "height": 380,
+        "marginLeft": 65,
+        "x": {
+          "tickFormat": "d",
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "label": "2013 USD/Wp",
+          "domain": [
+            0,
+            25
+          ]
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "year",
+            "y": "source_value",
+            "stroke": "#111827",
+            "tip": true,
+            "filter": [
+              {
+                "field": "technology",
+                "eq": "Photovoltaics"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "selected-indexed-series",
+      "title": "Selected technologies relative to their own first observation",
+      "description": "Logarithmic scale; first observation = 100. Baselines differ: transistor 1968, photovoltaics 1980, hard disk drive 1988, DNA sequencing 2001. Ends also differ. This is not a common-period ranking. Lines connect observed points; no values are filled between them.",
+      "resourceName": "observations",
+      "specType": "plot",
+      "spec": {
+        "height": 450,
+        "marginLeft": 85,
+        "x": {
+          "tickFormat": "d",
+          "label": null
+        },
+        "y": {
+          "type": "log",
+          "grid": true,
+          "label": "Index (own first year = 100; log scale)"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "year",
+            "y": "index_first_year_100",
+            "stroke": "#a16207",
+            "tip": true,
+            "filter": [
+              {
+                "field": "technology",
+                "eq": "Photovoltaics"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2013,
+                "value": 3.6409828216026394,
+                "label": "Photovoltaics"
+              }
+            ],
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "fill": "#a16207",
+            "textAnchor": "end",
+            "dx": -5,
+            "dy": -10
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "index_first_year_100",
+            "stroke": "#9333ea",
+            "tip": true,
+            "filter": [
+              {
+                "field": "technology",
+                "eq": "DNA Sequencing"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2013,
+                "value": 0.004203801748739886,
+                "label": "DNA Sequencing"
+              }
+            ],
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "fill": "#9333ea",
+            "textAnchor": "end",
+            "dx": -5,
+            "dy": -10
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "index_first_year_100",
+            "stroke": "#2563eb",
+            "tip": true,
+            "filter": [
+              {
+                "field": "technology",
+                "eq": "Transistor"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2005,
+                "value": 9.83202354129445e-07,
+                "label": "Transistor"
+              }
+            ],
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "fill": "#2563eb",
+            "textAnchor": "end",
+            "dx": -5,
+            "dy": -10
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "index_first_year_100",
+            "stroke": "#15803d",
+            "tip": true,
+            "filter": [
+              {
+                "field": "technology",
+                "eq": "Hard Disk Drive"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2007,
+                "value": 0.0017831299822792183,
+                "label": "Hard Disk Drive"
+              }
+            ],
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "fill": "#15803d",
+            "textAnchor": "end",
+            "dx": -5,
+            "dy": -10
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "technology-cost-curves-build",
+  "private": true,
+  "type": "module",
+  "description": "Build-only CSV parsing dependency; not published.",
+  "dependencies": {
+    "csv-parse": "6.1.0"
+  },
+  "scripts": {
+    "build": "node build.ts",
+    "test": "node build.ts && node scripts/validate-datapackage.mjs . && node scripts/dataset-check.mjs . --new"
+  }
+}
