@@ -1,7 +1,7 @@
 {
   "name": "technology-cost-curves",
   "title": "Technology cost curves",
-  "description": "Historical cost and performance series for 66 technologies, from the data behind Farmer and Lafond (2016), 1929–2013. Solar panels fell about 96% in price per watt between 1980 and 2013.",
+  "description": "Transistor costs fell about a million-fold between 1968 and 2005, and solar panels got 96% cheaper between 1980 and 2013. Historical cost and performance series for 66 technologies, 1929–2013, from the data behind Farmer and Lafond (2016).",
   "status": "structured",
   "licenses": [
     {
@@ -182,142 +182,134 @@
     },
     {
       "name": "selected-indexed-series",
-      "title": "How fast four technologies got cheaper",
-      "description": "Logarithmic scale; first observation = 100. Baselines differ: transistor 1968, photovoltaics 1980, hard disk drive 1988, DNA sequencing 2001. Ends also differ. This is not a common-period ranking. Lines connect observed points; no values are filled between them.",
-      "resourceName": "observations",
-      "specType": "plot",
+      "title": "Transistor costs fell about a million-fold from 1968 to 2005; solar panels fell 96% from 1980 to 2013",
+      "description": "Each line starts at 100% in that technology's first year: transistor 1968, photovoltaics 1980, hard disk drive 1988, DNA sequencing 2001. The periods differ, so this is not a ranking. Lines connect observed points.",
+      "specType": "vega-lite",
+      "resources": [
+        "observations"
+      ],
       "spec": {
-        "height": 450,
-        "marginLeft": 85,
-        "x": {
-          "tickFormat": "d",
-          "label": null
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "data": {
+          "url": "data/observations.csv",
+          "format": {
+            "type": "csv"
+          }
         },
-        "y": {
-          "type": "log",
-          "grid": true,
-          "label": "Index (own first year = 100; log scale)"
+        "transform": [
+          {
+            "filter": "indexof(['Transistor','Hard Disk Drive','DNA Sequencing','Photovoltaics'], datum.technology) >= 0"
+          },
+          {
+            "calculate": "toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.index_first_year_100)",
+            "as": "idx"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last_yr"
+              }
+            ],
+            "groupby": [
+              "technology"
+            ]
+          }
+        ],
+        "width": "container",
+        "height": 380,
+        "padding": {
+          "right": 110
         },
-        "marks": [
+        "layer": [
           {
-            "type": "line",
-            "x": "year",
-            "y": "index_first_year_100",
-            "stroke": "#a16207",
-            "tip": true,
-            "filter": [
-              {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "title": null,
+                "axis": {
+                  "format": "d"
+                },
+                "scale": {
+                  "domain": [
+                    1968,
+                    2013
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "idx",
+                "type": "quantitative",
+                "title": "Cost as % of the first year (log scale)",
+                "scale": {
+                  "type": "log"
+                },
+                "axis": {
+                  "values": [
+                    1e-06,
+                    0.0001,
+                    0.01,
+                    1,
+                    100
+                  ],
+                  "labelExpr": "datum.value >= 1 ? format(datum.value, ',') + '%' : datum.value == 0.01 ? '0.01%' : datum.value == 0.0001 ? '0.0001%' : '0.000001%'"
+                }
+              },
+              "color": {
                 "field": "technology",
-                "eq": "Photovoltaics"
+                "type": "nominal",
+                "legend": null,
+                "sort": [
+                  "Transistor",
+                  "Hard Disk Drive",
+                  "DNA Sequencing",
+                  "Photovoltaics"
+                ]
               }
-            ]
+            }
           },
           {
-            "type": "text",
-            "staticData": [
+            "transform": [
               {
-                "year": 2013,
-                "value": 3.6409828216026394,
-                "label": "Photovoltaics"
+                "filter": "datum.yr === datum.last_yr"
               }
             ],
-            "x": "year",
-            "y": "value",
-            "text": "label",
-            "fill": "#a16207",
-            "textAnchor": "end",
-            "dx": -5,
-            "dy": -10
-          },
-          {
-            "type": "line",
-            "x": "year",
-            "y": "index_first_year_100",
-            "stroke": "#9333ea",
-            "tip": true,
-            "filter": [
-              {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "fontSize": 12
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "idx",
+                "type": "quantitative"
+              },
+              "text": {
                 "field": "technology",
-                "eq": "DNA Sequencing"
-              }
-            ]
-          },
-          {
-            "type": "text",
-            "staticData": [
-              {
-                "year": 2013,
-                "value": 0.004203801748739886,
-                "label": "DNA Sequencing"
-              }
-            ],
-            "x": "year",
-            "y": "value",
-            "text": "label",
-            "fill": "#9333ea",
-            "textAnchor": "end",
-            "dx": -5,
-            "dy": -10
-          },
-          {
-            "type": "line",
-            "x": "year",
-            "y": "index_first_year_100",
-            "stroke": "#2563eb",
-            "tip": true,
-            "filter": [
-              {
+                "type": "nominal"
+              },
+              "color": {
                 "field": "technology",
-                "eq": "Transistor"
+                "type": "nominal",
+                "legend": null
               }
-            ]
-          },
-          {
-            "type": "text",
-            "staticData": [
-              {
-                "year": 2005,
-                "value": 9.83202354129445e-07,
-                "label": "Transistor"
-              }
-            ],
-            "x": "year",
-            "y": "value",
-            "text": "label",
-            "fill": "#2563eb",
-            "textAnchor": "end",
-            "dx": -5,
-            "dy": -10
-          },
-          {
-            "type": "line",
-            "x": "year",
-            "y": "index_first_year_100",
-            "stroke": "#15803d",
-            "tip": true,
-            "filter": [
-              {
-                "field": "technology",
-                "eq": "Hard Disk Drive"
-              }
-            ]
-          },
-          {
-            "type": "text",
-            "staticData": [
-              {
-                "year": 2007,
-                "value": 0.0017831299822792183,
-                "label": "Hard Disk Drive"
-              }
-            ],
-            "x": "year",
-            "y": "value",
-            "text": "label",
-            "fill": "#15803d",
-            "textAnchor": "end",
-            "dx": -5,
-            "dy": -10
+            }
           }
         ]
       }
