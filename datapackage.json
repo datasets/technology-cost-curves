@@ -1,7 +1,7 @@
 {
   "name": "technology-cost-curves",
   "title": "Technology cost curves",
-  "description": "Transistor costs fell about a million-fold between 1968 and 2005, and solar panels got 96% cheaper between 1980 and 2013. Historical cost and performance series for 66 technologies, 1929–2013, from the data behind Farmer and Lafond (2016).",
+  "description": "Transistor costs fell about 100 million-fold between 1968 and 2005, and solar panels got 96% cheaper between 1980 and 2013. Historical cost and performance series for 66 technologies, 1929–2013, from the data behind Farmer and Lafond (2016).",
   "status": "structured",
   "licenses": [
     {
@@ -144,7 +144,7 @@
   "views": [
     {
       "name": "selected-indexed-series",
-      "title": "Transistor costs fell about a million-fold from 1968 to 2005; solar panels fell 96% from 1980 to 2013",
+      "title": "Transistor costs fell about 100 million-fold from 1968 to 2005; solar panels fell 96% from 1980 to 2013",
       "description": "Each line starts at 100% in that technology's first year: transistor 1968, photovoltaics 1980, hard disk drive 1988, DNA sequencing 2001. The periods differ, so this is not a ranking. Lines connect observed points.",
       "specType": "vega-lite",
       "resources": [

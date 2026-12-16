@@ -2,7 +2,7 @@ Historical cost, price and performance-related series for 66 technologies, drawn
 
 ## What stands out
 
-The transistor series falls to about one millionth of its 1968 level by 2005. The photovoltaic series falls about 96%, from roughly $23 per peak watt in 1980 to $0.82 in 2013, measured in 2013 US dollars.
+The transistor series falls to about one hundred-millionth of its 1968 level by 2005. The photovoltaic series falls about 96%, from roughly $23 per peak watt in 1980 to $0.82 in 2013, measured in 2013 US dollars.
 
 ## Data and method
 
