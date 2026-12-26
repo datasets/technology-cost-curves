@@ -186,7 +186,7 @@
         "width": "container",
         "height": 380,
         "padding": {
-          "right": 110
+          "right": 8
         },
         "layer": [
           {
